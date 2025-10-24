@@ -1,0 +1,21 @@
+# Konfigurace pruhů a detekčních parametrů
+source_url: "http://webcam.supronet.eu/images/data/all_image/aktual/uhmormost.jpg"
+
+# ROI pro jednotlivé pruhy (x, y, w, h) v pixelech na staženém snímku.
+# TIP: Po prvním běhu si otevři docs/latest.jpg a docs/annotated.jpg a dolaď.
+lanes:
+  - name: "Levý krajní"
+    roi: [120, 420, 260, 120]
+  - name: "Levý střední"
+    roi: [420, 420, 260, 120]
+  - name: "Pravý střední"
+    roi: [720, 420, 260, 120]
+  - name: "Pravý krajní"
+    roi: [1020, 420, 260, 120]
+
+# Prahy heuristik
+edge_threshold: 80         # Canny hrany – dolní práh
+lane_score_threshold: 0.015  # minimální poměr hran v ROI pro považování pruhu za „aktivní“
+
+# Minimální změna jasu/kontrastu v ROI pro zohlednění (pomáhá odlišit pracovní zónu vs. provoz)
+contrast_min_std: 15
